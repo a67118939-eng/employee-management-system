@@ -1,0 +1,31 @@
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456",
+  "role": "ADMIN"
+}
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username":"admin",
+  "password":"123456"
+}
+###
+GET http://localhost:8080/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4MjM3MjAxNCwiZXhwIjoxNzgyNDU4NDE0fQ.p5EF-6LppzalwnDIzjT_sJeImYZ4Dc-dLGCBY3BTuN0
+###
+POST http://localhost:8080/employees
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4MjM3MjAxNCwiZXhwIjoxNzgyNDU4NDE0fQ.p5EF-6LppzalwnDIzjT_sJeImYZ4Dc-dLGCBY3BTuN0
+
+{
+  "firstName": "Ahmed",
+  "lastName": "Ali",
+  "email": "ahmed@test.com"
+
+
+}

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS Enterprise</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="/javascript/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+        <a class="brand" href="./index.html">
+            <span class="brand-mark">E</span>
+            <span>
+                <strong>EMS</strong>
+                <small>Enterprise Core</small>
+            </span>
+        </a>
+
+        <nav class="nav-list">
+            <button class="nav-item active rbac-workforce hidden" data-section="overview">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </button>
+
+            <button class="nav-item rbac-employee hidden" data-section="profile">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </button>
+
+            <button class="nav-item rbac-view-employees hidden" data-section="people">
+                <i data-lucide="users"></i>
+                Directory
+            </button>
+
+            <button class="nav-item rbac-view-departments hidden" data-section="departments">
+                <i data-lucide="building-2"></i>
+                Departments
+            </button>
+
+            <button class="nav-item rbac-workforce hidden" data-section="messages">
+                <i data-lucide="messages-square"></i>
+                Messages
+            </button>
+
+            <button class="nav-item rbac-workforce hidden" data-section="ai-guide">
+                <i data-lucide="bot"></i>
+                AI Guide
+            </button>
+
+            <button class="nav-item rbac-payroll hidden" data-section="payroll">
+                <i data-lucide="banknote"></i>
+                Payroll
+            </button>
+
+            <button class="nav-item rbac-attendance hidden" data-section="attendance">
+                <i data-lucide="clock"></i>
+                Attendance
+            </button>
+
+            <button class="nav-item rbac-leave-approver hidden" data-section="leave">
+                <i data-lucide="calendar-check"></i>
+                Leave Approvals
+            </button>
+
+            <button class="nav-item rbac-leave-requester hidden" data-section="my-leave">
+                <i data-lucide="calendar-plus"></i>
+                My Leave
+            </button>
+
+            <button class="nav-item rbac-approvals hidden" data-section="approvals">
+                <i data-lucide="user-check"></i>
+                Account Approvals
+            </button>
+
+            <button class="nav-item rbac-system hidden" data-section="users">
+                <i data-lucide="shield-check"></i>
+                Users / System
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar" id="sidebarAvatar">U</div>
+                <div>
+                    <strong id="sidebarUsername">User</strong>
+                    <small id="sidebarRole">Role</small>
+                </div>
+            </div>
+
+            <button class="ghost-button full-button" id="logoutButton">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <header class="topbar">
+            <div>
+                <p>Employee Management System</p>
+                <h1>Command Center</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input id="searchInput" type="search" placeholder="Search active page...">
+                </div>
+
+                <button class="notification-trigger" id="notificationBtn" title="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="badge hidden" id="notifBadge"></span>
+                </button>
+
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="dashboard" id="dashboard">
+            <div class="metrics-grid">
+                <article class="metric-card">
+                    <span class="metric-icon mint"><i data-lucide="users-round"></i></span>
+                    <p>Total employees</p>
+                    <strong id="employeeCount">0</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span class="metric-icon coral"><i data-lucide="building"></i></span>
+                    <p>Departments</p>
+                    <strong id="departmentCount">0</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span class="metric-icon blue"><i data-lucide="wallet-cards"></i></span>
+                    <p>Monthly payroll</p>
+                    <strong id="payrollTotal">$0.00</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span class="metric-icon gold"><i data-lucide="activity"></i></span>
+                    <p>Average salary</p>
+                    <strong id="averageSalary">$0.00</strong>
+                </article>
+            </div>
+
+            <div class="content-grid">
+
+                <section class="panel wide rbac-workforce hidden" data-view="overview">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Overview</h2>
+                            <p class="muted">Company summary and salary distribution.</p>
+                        </div>
+                        <span class="status-pill">Dashboard</span>
+                    </div>
+
+                    <div class="chart-box">
+                        <canvas id="salaryChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="profile">
+                    <div class="panel-header">
+                        <div>
+                            <h2>My Profile</h2>
+                            <p class="muted">View and update your personal information.</p>
+                        </div>
+                        <span class="status-pill">Self Service</span>
+                    </div>
+
+                    <div class="employee-summary-grid">
+                        <article class="info-card"><p>Full name</p><strong id="myFullName">-</strong></article>
+                        <article class="info-card"><p>Age</p><strong id="myAge">-</strong></article>
+                        <article class="info-card"><p>Email</p><strong id="myEmail">-</strong></article>
+                        <article class="info-card"><p>Phone</p><strong id="myPhone">-</strong></article>
+                        <article class="info-card"><p>Salary</p><strong id="mySalary">-</strong></article>
+                        <article class="info-card"><p>Bonus</p><strong id="myBonus">-</strong></article>
+                        <article class="info-card"><p>Deduction</p><strong id="myDeduction">-</strong></article>
+                        <article class="info-card highlight"><p>Net Salary</p><strong id="myNetSalary">-</strong></article>
+                        <article class="info-card"><p>Project</p><strong id="myCurrentProject">-</strong></article>
+                        <article class="info-card"><p>Account Joined</p><strong id="myAccountJoinDate">-</strong></article>
+                        <article class="info-card"><p>Department Joined</p><strong id="myDepartmentJoinDate">-</strong></article>
+                    </div>
+
+                    <form id="profileForm" class="form-grid profile-form">
+                        <label>First name <input id="profileFirstName" required></label>
+                        <label>Last name <input id="profileLastName" required></label>
+                        <label>Email <input id="profileEmail" type="email" required></label>
+                        <label>Age <input id="profileAge" type="number" min="16" max="100"></label>
+                        <label>Phone number <input id="profilePhone" maxlength="40"></label>
+                        <label class="wide">Profile details <textarea id="profileDetails" maxlength="1000" rows="4"></textarea></label>
+
+                        <button class="primary-button" type="submit">
+                            <i data-lucide="save"></i>
+                            Save profile
+                        </button>
+                    </form>
+                </section>
+
+                <section class="panel hidden wide" data-view="people">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Directory</h2>
+                            <p class="muted">Move employees between departments and manage employee records.</p>
+                        </div>
+
+                        <button class="primary-button rbac-employee-manager hidden" id="openEmployeeModal">
+                            <i data-lucide="user-plus"></i>
+                            Add employee
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Age</th>
+                                <th>Project</th>
+                                <th>Department Joined</th>
+                                <th>Move / Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="employeeTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="departments">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Departments</h2>
+                            <p class="muted">Click a department to view budget, HR, and employee count.</p>
+                        </div>
+                        <span class="status-pill">Manager controls budgets</span>
+                    </div>
+
+                    <form id="departmentForm" class="form-grid rbac-manager hidden">
+                        <label>Department name <input id="departmentNameInput" placeholder="New department name" required></label>
+                        <label>Budget <input id="departmentBudgetInput" type="number" min="0" step="0.01" placeholder="0"></label>
+                        <button class="primary-button" type="submit">Create Department</button>
+                    </form>
+
+                    <div id="departmentList" class="department-grid"></div>
+                </section>
+
+                <section class="panel hidden wide no-padding" data-view="messages">
+                    <div class="messages-app">
+                        <aside class="messages-sidebar">
+                            <div class="messages-sidebar-header">
+                                <h2>Messages</h2>
+                                <p>Chat with system users</p>
+                            </div>
+
+                            <div class="messages-search">
+                                <i data-lucide="search"></i>
+                                <input id="chatUserSearchInput" placeholder="Search users...">
+                            </div>
+
+                            <div id="chatUsersList" class="messages-user-list"></div>
+                        </aside>
+
+                        <section class="messages-chat">
+                            <div class="messages-chat-header">
+                                <div class="chat-user-avatar" id="activeChatAvatar">?</div>
+
+                                <div>
+                                    <strong id="activeChatName">Select a user</strong>
+                                    <small id="activeChatStatus">Choose someone to start chatting</small>
+                                </div>
+                            </div>
+
+                            <div id="chatMessagesList" class="messages-thread">
+                                <div class="empty-chat-state">
+                                    <i data-lucide="messages-square"></i>
+                                    <h3>Your messages</h3>
+                                    <p>Select a user from the left side to start chatting.</p>
+                                </div>
+                            </div>
+
+                            <form id="chatForm" class="messages-composer">
+                                <button type="button" id="voiceMessageButton" class="composer-icon-button" title="Voice message">
+                                    <i data-lucide="mic"></i>
+                                </button>
+
+                                <button type="button" id="fileMessageButton" class="composer-icon-button" title="Send file">
+                                    <i data-lucide="paperclip"></i>
+                                </button>
+
+                                <input type="file" id="chatFileInput" class="hidden">
+
+                                <input id="chatMessageInput" placeholder="Message..." autocomplete="off">
+
+                                <button class="composer-send-button" type="submit">
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </form>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="ai-guide">
+                    <div class="panel-header">
+                        <div>
+                            <h2>AI Guide</h2>
+                            <p class="muted">Ask how to use the system based on your role.</p>
+                        </div>
+                        <span class="status-pill">Role Assistant</span>
+                    </div>
+
+                    <div class="ai-guide-layout">
+                        <div id="aiGuideMessages" class="ai-guide-messages">
+                            <div class="ai-message bot">
+                                Hello, I am your EMS Guide. Ask me: What can I do? How do I request leave? How do I send messages?
+                            </div>
+                        </div>
+
+                        <div class="quick-question-row">
+                            <button class="ghost-button" type="button" onclick="askQuickGuide('What can I do?')">What can I do?</button>
+                            <button class="ghost-button" type="button" onclick="askQuickGuide('How do I request leave?')">Leave help</button>
+                            <button class="ghost-button" type="button" onclick="askQuickGuide('How do I send messages?')">Messages help</button>
+                            <button class="ghost-button" type="button" onclick="askQuickGuide('How do departments work?')">Departments help</button>
+                        </div>
+
+                        <form id="aiGuideForm" class="chat-input-row">
+                            <input id="aiGuideInput" placeholder="Ask the AI Guide..." autocomplete="off">
+                            <button class="primary-button" type="submit">
+                                <i data-lucide="send"></i>
+                                Ask
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="approvals">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Pending Account Approvals</h2>
+                            <p class="muted">Approved users go first to Approved Accounts.</p>
+                        </div>
+                    </div>
+
+                    <div id="pendingAccountsList" class="stack-list"></div>
+                </section>
+
+                <section class="panel hidden wide" data-view="users">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Users / System</h2>
+                            <p class="muted">Assign Admin and manage accounts.</p>
+                        </div>
+                        <span class="status-pill">Admin & Manager</span>
+                    </div>
+
+                    <form id="assignAdminForm" class="form-grid rbac-manager hidden">
+                        <label>Assign Admin from existing users
+                            <select id="assignAdminSelect"></select>
+                        </label>
+                        <button class="primary-button" type="submit">Assign Admin</button>
+                    </form>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Salary</th>
+                                <th>Department</th>
+                                <th>Age</th>
+                                <th>Project</th>
+                                <th>Account Joined</th>
+                                <th>Department Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="payroll">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Payroll Management</h2>
+                            <p class="muted">Salary, bonus, deductions, and reason notes.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Base</th>
+                                <th>Bonus</th>
+                                <th>Deduction</th>
+                                <th>Net</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="payrollTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel hidden wide" data-view="attendance">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Attendance</h2>
+                            <p class="muted">Clock employees in.</p>
+                        </div>
+                    </div>
+
+                    <div id="attendanceList" class="stack-list"></div>
+                </section>
+
+                <section class="panel hidden wide" data-view="leave">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Leave Approvals</h2>
+                            <p class="muted">Approve or reject leave requests.</p>
+                        </div>
+                    </div>
+
+                    <div id="leaveApprovalsList" class="stack-list"></div>
+                </section>
+
+                <section class="panel hidden wide" data-view="my-leave">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Request Leave</h2>
+                            <p class="muted">Submit and view your leave requests.</p>
+                        </div>
+                    </div>
+
+                    <form id="leaveRequestForm" class="form-grid">
+                        <label>Start Date <input type="date" id="leaveStart" required></label>
+                        <label>End Date <input type="date" id="leaveEnd" required></label>
+                        <label class="wide">Reason <input id="leaveReason" required></label>
+                        <button class="primary-button" type="submit">Submit Request</button>
+                    </form>
+
+                    <div id="myLeaveList" class="stack-list mt"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+</div>
+
+<section class="auth-panel" id="authPanel">
+    <div class="auth-card">
+        <div class="brand auth-brand">
+            <span class="brand-mark">E</span>
+            <h2>EMS Access</h2>
+        </div>
+
+        <form id="authForm" class="auth-form">
+            <div class="auth-tabs">
+                <button type="button" class="tab-button active" data-auth-mode="login">Login</button>
+                <button type="button" class="tab-button" data-auth-mode="register">Register</button>
+            </div>
+
+            <label>Username <input id="usernameInput" required></label>
+            <label>Password <input id="passwordInput" type="password" required></label>
+
+            <label id="roleField" class="hidden">
+                Role
+                <select id="roleInput">
+                    <option value="EMPLOYEE">Employee</option>
+                    <option value="HR">HR</option>
+                </select>
+            </label>
+
+            <button class="primary-button auth-submit" type="submit">
+                <span id="authSubmitText">Login</span>
+            </button>
+
+            <p id="authMessage" class="auth-message"></p>
+        </form>
+    </div>
+</section>
+
+<aside class="notifications-panel hidden" id="notificationsPanel">
+    <div class="panel-header notifications-header">
+        <h3>Notifications</h3>
+    </div>
+    <div id="notificationsList" class="notifications-list"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<dialog class="modal" id="employeeModal">
+    <form class="modal-card" id="employeeForm">
+        <div class="panel-header">
+            <h2>Add employee</h2>
+            <button class="ghost-button" type="button" id="closeEmployeeModal">Close</button>
+        </div>
+
+        <label>First name <input id="employeeFirstName" required></label>
+        <label>Last name <input id="employeeLastName" required></label>
+        <label>Email <input id="employeeEmail" type="email" required></label>
+        <label>Age <input id="employeeAge" type="number" min="16" max="100"></label>
+        <label>Phone <input id="employeePhone"></label>
+        <label>Salary <input id="employeeSalary" type="number" min="0" step="0.01"></label>
+        <label>Project <input id="employeeProject"></label>
+        <label>Department <select id="employeeDepartment"></select></label>
+
+        <button class="primary-button" type="submit">Save employee</button>
+    </form>
+</dialog>
+
+</body>
+</html>

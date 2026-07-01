@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veyron Advisory | Premium Corporate Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{carbon:'#101417',steel:'#687782',blue:'#1f6feb',ice:'#f4f8fb',silver:'#dbe4ea'}}}}</script>
+  <style>
+    html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#101417;color:#f4f8fb}.mobile-menu:not(.hidden){display:flex}.mesh{background:radial-gradient(circle at 20% 20%,rgba(31,111,235,.24),transparent 28%),radial-gradient(circle at 80% 0%,rgba(219,228,234,.16),transparent 30%),#101417}.reveal{opacity:0;transform:translateY(24px);transition:.75s ease}.reveal.show{opacity:1;transform:none}.card{border:1px solid rgba(244,248,251,.12);background:rgba(244,248,251,.055);backdrop-filter:blur(16px)}.card:hover{transform:translateY(-8px);border-color:rgba(31,111,235,.55)}.case img{transition:.7s ease}.case:hover img{transform:scale(1.06)}
+  </style>
+</head>
+<body>
+  <nav class="fixed top-0 z-50 w-full border-b border-white/10 bg-carbon/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <a href="#" class="text-xl font-black tracking-tight">Veyron<span class="text-blue">Advisory</span></a>
+      <button id="navBtn" class="rounded-full border border-white/15 px-3 py-2 text-sm md:hidden">Menu</button>
+      <div id="navMenu" class="mobile-menu absolute left-5 right-5 top-16 hidden flex-col gap-4 rounded-lg border border-white/10 bg-carbon/95 p-5 text-sm font-semibold text-white/70 shadow-2xl md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none"><a href="#overview">Overview</a><a href="#services">Services</a><a href="#cases">Cases</a><a href="#contact" class="rounded-full bg-white px-5 py-2 text-carbon">Contact</a></div>
+    </div>
+  </nav>
+
+  <header class="mesh relative overflow-hidden pt-28">
+    <div class="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_.9fr]">
+      <div class="reveal">
+        <p class="mb-4 text-sm font-black uppercase tracking-[.28em] text-blue">Enterprise Transformation</p>
+        <h1 class="max-w-4xl text-5xl font-black leading-tight tracking-tight md:text-7xl">Sharper strategy for companies ready to scale.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-white/68">A premium corporate demo for consultancies, B2B firms, agencies, and enterprise service providers that sell confidence and measurable outcomes.</p>
+        <div class="mt-9 flex flex-wrap gap-4"><a class="rounded-full bg-blue px-7 py-4 font-black text-white transition hover:-translate-y-1" href="#contact">Start a Project</a><a class="rounded-full border border-white/15 px-7 py-4 font-black" href="#cases">View Case Studies</a></div>
+      </div>
+      <div class="relative reveal">
+        <img class="h-[570px] w-full rounded-lg object-cover opacity-90 shadow-2xl shadow-blue/10" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Corporate strategy meeting" />
+        <div class="absolute -bottom-6 left-5 right-5 rounded-lg bg-white p-5 text-carbon shadow-2xl md:left-auto md:w-80"><p class="text-sm font-bold text-steel">Quarter impact</p><p class="mt-1 text-3xl font-black">+$48M pipeline</p><p class="mt-2 text-sm text-steel">Sample KPI card for sales demos</p></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="bg-ice py-20 text-carbon">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[.9fr_1fr]">
+        <div class="reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Company Overview</p><h2 class="mt-2 text-4xl font-black tracking-tight md:text-5xl">Boardroom polish, digital speed.</h2></div>
+        <p class="reveal text-lg leading-8 text-carbon/65">Veyron Advisory is a fictional corporate brand built to show how a high-trust service business can present offers, proof, leadership, and lead capture without feeling generic.</p>
+      </div>
+    </section>
+
+    <section id="services" class="py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Services</p><h2 class="mt-2 text-4xl font-black tracking-tight">Enterprise services with clear commercial framing.</h2></div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="card rounded-lg p-7 transition reveal"><p class="text-blue">01</p><h3 class="mt-5 text-2xl font-black">Growth Strategy</h3><p class="mt-3 text-white/62">Market positioning, offer design, GTM planning, and operating rhythm.</p></article>
+          <article class="card rounded-lg p-7 transition reveal"><p class="text-blue">02</p><h3 class="mt-5 text-2xl font-black">Digital Operations</h3><p class="mt-3 text-white/62">Workflow design, automation planning, and transformation roadmaps.</p></article>
+          <article class="card rounded-lg p-7 transition reveal"><p class="text-blue">03</p><h3 class="mt-5 text-2xl font-black">Brand Systems</h3><p class="mt-3 text-white/62">Executive narratives, visual systems, and conversion-focused web platforms.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ice py-20 text-carbon">
+      <div class="mx-auto grid max-w-7xl gap-5 px-5 md:grid-cols-4">
+        <div class="rounded-lg bg-white p-7 shadow-xl shadow-carbon/5 reveal"><b class="counter text-5xl font-black" data-target="240">0</b><span class="text-5xl font-black text-blue">%</span><p class="mt-3 text-carbon/58">Average qualified lead lift</p></div>
+        <div class="rounded-lg bg-white p-7 shadow-xl shadow-carbon/5 reveal"><b class="counter text-5xl font-black" data-target="78">0</b><span class="text-5xl font-black text-blue">M</span><p class="mt-3 text-carbon/58">Pipeline influenced</p></div>
+        <div class="rounded-lg bg-white p-7 shadow-xl shadow-carbon/5 reveal"><b class="counter text-5xl font-black" data-target="34">0</b><span class="text-5xl font-black text-blue">+</span><p class="mt-3 text-carbon/58">Enterprise launches</p></div>
+        <div class="rounded-lg bg-white p-7 shadow-xl shadow-carbon/5 reveal"><b class="counter text-5xl font-black" data-target="96">0</b><span class="text-5xl font-black text-blue">%</span><p class="mt-3 text-carbon/58">Client retention</p></div>
+      </div>
+    </section>
+
+    <section id="cases" class="py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Case Studies</p><h2 class="mt-2 text-4xl font-black tracking-tight">Proof that feels executive-ready.</h2></div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="case overflow-hidden rounded-lg bg-white/5 reveal"><img class="h-64 w-full object-cover" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Workshop" /><div class="p-6"><p class="text-sm font-bold text-blue">SaaS Scaleup</p><h3 class="mt-2 text-2xl font-black">Rebuilt GTM engine</h3><p class="mt-3 text-white/62">Positioning, pricing pages, and executive sales collateral.</p></div></article>
+          <article class="case overflow-hidden rounded-lg bg-white/5 reveal"><img class="h-64 w-full object-cover" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Business team" /><div class="p-6"><p class="text-sm font-bold text-blue">Financial Group</p><h3 class="mt-2 text-2xl font-black">Digital trust refresh</h3><p class="mt-3 text-white/62">A premium web system for high-value client acquisition.</p></div></article>
+          <article class="case overflow-hidden rounded-lg bg-white/5 reveal"><img class="h-64 w-full object-cover" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=85" alt="Corporate meeting" /><div class="p-6"><p class="text-sm font-bold text-blue">Industrial Firm</p><h3 class="mt-2 text-2xl font-black">Operational roadmap</h3><p class="mt-3 text-white/62">Automation strategy, leadership alignment, and change planning.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ice py-20 text-carbon">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Leadership</p><h2 class="mt-2 text-4xl font-black tracking-tight">A credible team section for premium services.</h2></div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="rounded-lg bg-white p-5 shadow-xl shadow-carbon/5 reveal"><img class="h-80 w-full rounded-md object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85" alt="CEO" /><h3 class="mt-5 text-xl font-black">Marcus Vale</h3><p class="text-steel">Managing Partner</p></article>
+          <article class="rounded-lg bg-white p-5 shadow-xl shadow-carbon/5 reveal"><img class="h-80 w-full rounded-md object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85" alt="Strategy director" /><h3 class="mt-5 text-xl font-black">Nadia Chen</h3><p class="text-steel">Strategy Director</p></article>
+          <article class="rounded-lg bg-white p-5 shadow-xl shadow-carbon/5 reveal"><img class="h-80 w-full rounded-md object-cover" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85" alt="Operations lead" /><h3 class="mt-5 text-xl font-black">Elias Hart</h3><p class="text-steel">Operations Lead</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Testimonials</p><h2 class="mt-2 text-4xl font-black tracking-tight">Signals that help enterprise buyers trust faster.</h2></div>
+      </div>
+      <div class="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
+        <blockquote class="card rounded-lg p-7 reveal">"The demo feels like something we could show a board tomorrow."<span class="mt-5 block font-bold text-blue">CFO, sample client</span></blockquote>
+        <blockquote class="card rounded-lg p-7 reveal">"It explains complex services without losing the premium feel."<span class="mt-5 block font-bold text-blue">Founder, sample client</span></blockquote>
+        <blockquote class="card rounded-lg p-7 reveal">"The case-study flow makes sales conversations much easier."<span class="mt-5 block font-bold text-blue">Partner, sample client</span></blockquote>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-ice py-20 text-carbon">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[.9fr_1fr]">
+        <div class="reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-blue">Contact</p><h2 class="mt-2 text-4xl font-black tracking-tight md:text-5xl">Turn interest into a qualified conversation.</h2><p class="mt-5 text-carbon/65">UI-only lead form ready for CRM routing, analytics, proposal workflows, and account-based campaigns.</p></div>
+        <form class="rounded-lg bg-white p-6 shadow-2xl shadow-carbon/10 reveal">
+          <div class="grid gap-4 sm:grid-cols-2"><input class="rounded-md border border-carbon/10 p-4" placeholder="Name" /><input class="rounded-md border border-carbon/10 p-4" placeholder="Work email" /><input class="rounded-md border border-carbon/10 p-4" placeholder="Company" /><select class="rounded-md border border-carbon/10 p-4"><option>Growth strategy</option><option>Digital operations</option><option>Brand system</option></select></div>
+          <textarea class="mt-4 h-28 w-full rounded-md border border-carbon/10 p-4" placeholder="Project goals"></textarea>
+          <button type="button" class="mt-5 w-full rounded-full bg-blue px-7 py-4 font-black text-white transition hover:-translate-y-1">Request Consultation</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="px-5 py-8 text-center text-white/50">Veyron Advisory Demo - premium corporate frontend concept.</footer>
+  <script>
+    document.querySelector('#navBtn').onclick=()=>document.querySelector('#navMenu').classList.toggle('hidden');
+    let counted=false;function count(){if(counted)return;counted=true;document.querySelectorAll('.counter').forEach(el=>{let t=+el.dataset.target,n=0,s=Math.max(1,Math.round(t/70));let id=setInterval(()=>{n+=s;if(n>=t){n=t;clearInterval(id)}el.textContent=n},18)})}
+    const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');if(x.target.querySelector&&x.target.querySelector('.counter'))count()}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

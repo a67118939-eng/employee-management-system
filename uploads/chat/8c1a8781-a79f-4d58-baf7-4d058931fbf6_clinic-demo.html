@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novara Clinic | Premium Medical Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{navy:'#0f2742',teal:'#0b9c9c',mist:'#eef8f7',lime:'#b7f0d4'}}}}</script>
+  <style>
+    html{scroll-behavior:smooth}body{font-family:Inter,sans-serif}.mobile-menu:not(.hidden){display:flex}.reveal{opacity:0;transform:translateY(24px);transition:.75s ease}.reveal.show{opacity:1;transform:none}.soft{box-shadow:0 24px 80px rgba(15,39,66,.12)}.faq.open .answer{max-height:180px;opacity:1}.answer{max-height:0;overflow:hidden;opacity:0;transition:.35s ease}.service:hover{transform:translateY(-8px);box-shadow:0 28px 70px rgba(11,156,156,.16)}
+  </style>
+</head>
+<body class="bg-white text-navy">
+  <nav class="fixed top-0 z-50 w-full border-b border-navy/10 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <a class="text-xl font-black tracking-tight" href="#">Novara<span class="text-teal">Clinic</span></a>
+      <button id="navBtn" class="rounded-full border border-navy/10 px-3 py-2 text-sm md:hidden" aria-label="Open menu">Menu</button>
+      <div id="navMenu" class="mobile-menu absolute left-5 right-5 top-16 hidden flex-col gap-4 rounded-lg border border-navy/10 bg-white p-5 text-sm font-semibold text-navy/70 shadow-2xl md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none"><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#faq">FAQ</a><a class="rounded-full bg-teal px-5 py-2 text-white" href="#appointment">Book Visit</a></div>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden bg-mist pt-28">
+    <div class="absolute right-0 top-0 h-96 w-96 rounded-full bg-lime/60 blur-3xl"></div>
+    <div class="mx-auto grid min-h-[88vh] max-w-7xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_.9fr]">
+      <div class="reveal">
+        <p class="mb-4 text-sm font-black uppercase tracking-[.25em] text-teal">Modern Healthcare</p>
+        <h1 class="max-w-3xl text-5xl font-black leading-tight tracking-tight md:text-7xl">Premium care that feels calm, clear, and personal.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-navy/68">A polished clinic demo for private practices, specialty centers, and healthcare groups that need trust from the first scroll.</p>
+        <div class="mt-9 flex flex-wrap gap-4"><a class="rounded-full bg-navy px-7 py-4 font-bold text-white transition hover:-translate-y-1" href="#appointment">Schedule Appointment</a><a class="rounded-full border border-navy/15 px-7 py-4 font-bold" href="#services">View Services</a></div>
+      </div>
+      <div class="relative reveal">
+        <img class="soft h-[590px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1100&q=85" alt="Doctor consulting patient" />
+        <div class="absolute -bottom-6 left-5 right-5 rounded-lg bg-white p-5 shadow-2xl md:left-auto md:w-80"><p class="text-sm font-bold text-navy/55">Next available</p><p class="mt-1 text-2xl font-black">Today, 4:30 PM</p><p class="mt-2 text-sm text-navy/60">Family medicine and diagnostics</p></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bg-navy py-8 text-white">
+      <div class="mx-auto grid max-w-7xl gap-4 px-5 md:grid-cols-3">
+        <a class="rounded-lg bg-red-500 p-6 transition hover:-translate-y-1" href="tel:+10000000000"><p class="text-sm font-bold uppercase tracking-[.2em]">Emergency Call</p><p class="mt-2 text-2xl font-black">+1 000 000 0000</p></a>
+        <div class="rounded-lg bg-white/8 p-6"><p class="text-sm text-white/60">Opening Hours</p><p class="mt-2 font-bold">Sat - Thu, 8:00 AM - 9:00 PM</p></div>
+        <div class="rounded-lg bg-white/8 p-6"><p class="text-sm text-white/60">Insurance Support</p><p class="mt-2 font-bold">Major providers accepted</p></div>
+      </div>
+    </section>
+
+    <section id="services" class="py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 max-w-2xl reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-teal">Services</p><h2 class="mt-2 text-4xl font-black tracking-tight md:text-5xl">Specialized care, beautifully organized.</h2></div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="service rounded-lg border border-navy/10 p-7 transition reveal"><div class="mb-5 grid h-12 w-12 place-items-center rounded-full bg-teal/10 text-2xl">+</div><h3 class="text-xl font-black">Primary Care</h3><p class="mt-3 text-navy/62">Annual exams, preventive plans, chronic care, and same-week consultations.</p></article>
+          <article class="service rounded-lg border border-navy/10 p-7 transition reveal"><div class="mb-5 grid h-12 w-12 place-items-center rounded-full bg-teal/10 text-2xl">+</div><h3 class="text-xl font-black">Cardiology</h3><p class="mt-3 text-navy/62">Screenings, monitoring, risk assessments, and lifestyle-led treatment plans.</p></article>
+          <article class="service rounded-lg border border-navy/10 p-7 transition reveal"><div class="mb-5 grid h-12 w-12 place-items-center rounded-full bg-teal/10 text-2xl">+</div><h3 class="text-xl font-black">Diagnostics</h3><p class="mt-3 text-navy/62">Lab work, imaging coordination, and clear results explained by clinicians.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors" class="bg-mist py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-10 reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-teal">Doctors</p><h2 class="mt-2 text-4xl font-black tracking-tight">Meet the care team.</h2></div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="overflow-hidden rounded-lg bg-white soft reveal"><img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85" alt="Doctor Sara Malik" /><div class="p-6"><h3 class="text-xl font-black">Dr. Sara Malik</h3><p class="text-teal">Internal Medicine</p><p class="mt-3 text-navy/62">15 years caring for families and executive wellness patients.</p></div></article>
+          <article class="overflow-hidden rounded-lg bg-white soft reveal"><img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=85" alt="Doctor Daniel Cho" /><div class="p-6"><h3 class="text-xl font-black">Dr. Daniel Cho</h3><p class="text-teal">Cardiology</p><p class="mt-3 text-navy/62">Preventive heart health, diagnostics, and personalized plans.</p></div></article>
+          <article class="overflow-hidden rounded-lg bg-white soft reveal"><img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=85" alt="Doctor Lina Farah" /><div class="p-6"><h3 class="text-xl font-black">Dr. Lina Farah</h3><p class="text-teal">Pediatrics</p><p class="mt-3 text-navy/62">Warm, precise care for children and young families.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointment" class="py-20">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[.9fr_1fr]">
+        <div class="reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-teal">Appointment</p><h2 class="mt-2 text-4xl font-black tracking-tight md:text-5xl">Book a visit in under a minute.</h2><p class="mt-5 text-navy/65">Frontend-only booking UI designed for future scheduling, payments, patient portal, and EHR integrations.</p><div class="mt-8 grid gap-4 sm:grid-cols-2"><div class="rounded-lg bg-mist p-5"><b class="text-3xl">98%</b><p class="text-navy/60">Patient satisfaction</p></div><div class="rounded-lg bg-mist p-5"><b class="text-3xl">24h</b><p class="text-navy/60">Result turnaround</p></div></div></div>
+        <form class="soft rounded-lg bg-white p-6 reveal" aria-label="Appointment request form">
+          <div class="grid gap-4 sm:grid-cols-2"><input class="rounded-md border border-navy/10 p-4" placeholder="Full name" aria-label="Full name" /><input class="rounded-md border border-navy/10 p-4" placeholder="Phone number" aria-label="Phone number" /><select class="rounded-md border border-navy/10 p-4" aria-label="Department"><option>Primary care</option><option>Cardiology</option><option>Pediatrics</option></select><input class="rounded-md border border-navy/10 p-4" type="date" aria-label="Preferred date" /></div>
+          <textarea class="mt-4 h-28 w-full rounded-md border border-navy/10 p-4" placeholder="What can we help with?" aria-label="Message"></textarea>
+          <button type="button" class="mt-5 w-full rounded-full bg-teal px-7 py-4 font-black text-white transition hover:-translate-y-1">Request Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bg-navy py-20 text-white">
+      <div class="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
+        <blockquote class="rounded-lg bg-white/8 p-7 reveal">"The site makes the clinic feel organized and trustworthy before a patient ever calls."<span class="mt-5 block font-bold text-lime">Amina P.</span></blockquote>
+        <blockquote class="rounded-lg bg-white/8 p-7 reveal">"Clean booking, clear services, and a premium healthcare tone."<span class="mt-5 block font-bold text-lime">James R.</span></blockquote>
+        <blockquote class="rounded-lg bg-white/8 p-7 reveal">"The doctor profiles immediately made the practice feel approachable."<span class="mt-5 block font-bold text-lime">Nora S.</span></blockquote>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-mist py-20">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[.8fr_1fr]">
+        <div class="reveal"><p class="text-sm font-black uppercase tracking-[.25em] text-teal">FAQ</p><h2 class="mt-2 text-4xl font-black tracking-tight">Clear answers reduce friction.</h2><p class="mt-5 text-navy/65">Accordion UI prepared for CMS-managed patient education content.</p></div>
+        <div class="space-y-4">
+          <button class="faq w-full rounded-lg bg-white p-5 text-left reveal"><span class="font-black">Do you accept insurance?</span><p class="answer mt-3 text-navy/62">This demo includes insurance support messaging and can be connected to provider validation later.</p></button>
+          <button class="faq w-full rounded-lg bg-white p-5 text-left reveal"><span class="font-black">Can patients book online?</span><p class="answer mt-3 text-navy/62">Yes. The UI is ready for a scheduling backend or third-party booking platform.</p></button>
+          <button class="faq w-full rounded-lg bg-white p-5 text-left reveal"><span class="font-black">Is the design accessible?</span><p class="answer mt-3 text-navy/62">The demo uses strong contrast, readable text sizes, semantic labels, and keyboard-friendly elements.</p></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-16">
+      <div class="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3">
+        <div class="rounded-lg border border-navy/10 p-6"><p class="font-black">Location</p><p class="mt-2 text-navy/62">Medical Plaza, Suite 120</p></div><div class="rounded-lg border border-navy/10 p-6"><p class="font-black">Email</p><p class="mt-2 text-navy/62">care@novaraclinic.demo</p></div><div class="rounded-lg border border-navy/10 p-6"><p class="font-black">Phone</p><p class="mt-2 text-navy/62">+1 000 000 0000</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-navy px-5 py-8 text-center text-white/60">Novara Clinic Demo - premium healthcare frontend concept.</footer>
+  <script>
+    document.querySelector('#navBtn').onclick=()=>document.querySelector('#navMenu').classList.toggle('hidden');
+    document.querySelectorAll('.faq').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+    const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
